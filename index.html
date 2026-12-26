@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d13" />
+  <title>Hollowbound — Infinite Descent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand-mark">H<span>✦</span></div>
+      <div class="rail-divider"></div>
+      <button class="rail-btn active" data-view="descent" aria-label="Descent"><span>⌖</span><small>DESCENT</small></button>
+      <button class="rail-btn" data-view="bestiary" aria-label="Bestiary"><span>♧</span><small>BESTIARY</small><i class="nav-dot" id="new-monster-dot"></i></button>
+      <button class="rail-btn" data-view="sanctum" aria-label="Sanctum"><span>⌘</span><small>SANCTUM</small></button>
+      <button class="rail-btn" data-view="relics" aria-label="Relics"><span>◇</span><small>RELICS</small></button>
+      <div class="rail-bottom"><button class="rail-btn sound-toggle" id="sound-toggle" aria-label="Sound toggle"><span>♫</span><small>SOUND</small></button><div class="avatar-mini">W</div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span class="crumb-muted">THE VEIL</span><b>/</b><span id="header-region">MOURNING WOODS</span></div>
+        <div class="topbar-right">
+          <div class="resource"><span class="resource-icon ember">✦</span><span id="shards">0</span><small>SHARDS</small></div>
+          <div class="resource"><span class="resource-icon gold">◈</span><span id="gold">0</span><small>GILT</small></div>
+          <button class="profile-chip" id="profile-btn"><span class="profile-avatar">W</span><span><b id="player-name">WAYFARER</b><small>RANK <i id="rank">I</i></small></span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+      <section id="view-descent" class="view active-view">
+        <div class="title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>THE NEVERENDING DESCENT <span class="live-dot"></span></div><h1>Into the <em>Hollow.</em></h1><p class="subhead">Every descent leaves a mark. Every return brings you closer.</p></div><div class="run-stats"><div class="stat-label">DEEPEST REACH</div><strong id="deepest">01 <small>F</small></strong><span class="run-best">✧ &nbsp;BEST: <b id="best-floor">01</b></span></div></div>
+        <div class="dungeon-card" id="dungeon-card">
+          <div class="scene-top"><div class="floor-badge"><span class="floor-symbol">⌖</span><div><small>CURRENT DEPTH</small><b id="floor-label">FLOOR 01</b></div></div><div class="zone-label"><i></i><span id="zone-name">THE MOURNING WOODS</span><b id="zone-index">I</b></div><button class="icon-button map-button" id="map-btn" title="Explore map">▦</button></div>
+          <div class="scene" id="scene">
+            <div class="scene-glow"></div><div class="moon"></div><div class="horizon"></div><div class="tree tree-back t1"></div><div class="tree tree-back t2"></div><div class="tree tree-back t3"></div><div class="tree tree-front t4"></div><div class="tree tree-front t5"></div><div class="ground"></div>
+            <div class="scene-vignette"></div>
+            <div class="room-label"><span class="room-icon">✧</span><span id="room-name">THE ROOT-CHOKED PATH</span><span class="room-type" id="room-type">ENCOUNTER</span></div>
+            <div class="battlefield"><div class="ally-side"><div class="player-sprite"><div class="sprite-shadow"></div><div class="cloak"></div><div class="hood"></div><div class="sword"></div><div class="sprite-glow"></div></div><div class="monster-sprite" id="ally-sprite"><div class="creature-core"><span id="ally-emoji">◉</span></div><div class="creature-orbit"></div><div class="creature-shadow"></div></div></div><div class="versus">VS</div><div class="enemy-side"><div class="enemy-sprite" id="enemy-art"><div class="enemy-halo"></div><div class="enemy-body"><span id="enemy-emoji">☻</span></div><div class="enemy-eyes"></div><div class="enemy-shadow"></div></div></div></div>
+            <div class="combat-captions"><div class="unit-caption hero-caption"><b>THE WAYFARER</b><div class="health-track"><i id="hero-health-bar"></i></div><small><span id="hero-hp">100</span> / <span id="hero-max-hp">100</span> VIT</small></div><div class="unit-caption familiar-caption"><b id="familiar-name">WISP</b><div class="health-track familiar-track"><i id="familiar-health-bar"></i></div><small><span id="familiar-hp">22</span> / <span id="familiar-max-hp">22</span> VIT <span class="level-tag" id="familiar-level">LV 1</span></small></div><div class="unit-caption enemy-caption"><b id="enemy-name">HOLLOW STALKER</b><div class="health-track enemy-track"><i id="enemy-health-bar"></i></div><small><span id="enemy-hp">31</span> / <span id="enemy-max-hp">31</span> VIT <span class="enemy-level" id="enemy-level">LV 1</span></small></div></div>
+            <div class="battle-log" id="battle-log"><span class="log-glyph">✧</span><span id="log-text">A hollow stirs in the mist. The dark is listening.</span></div>
+          </div>
+          <div class="encounter-footer"><div class="encounter-progress"><span class="progress-count"><b id="room-number">01</b> <i>/</i> <b id="room-total">05</b></span><span class="progress-track"><i id="room-progress"></i></span><small>ROOMS CLEARED</small></div><div class="combat-actions" id="combat-actions"><button class="action-btn attack-btn" id="attack-btn"><span>⚔</span><b>STRIKE</b><small>QUICK ATTACK</small><kbd>A</kbd></button><button class="action-btn skill-btn" id="skill-btn"><span>✦</span><b>VEILBURST</b><small id="skill-cost">COST 18 FOCUS</small><kbd>S</kbd></button><button class="action-btn capture-btn" id="capture-btn"><span>♧</span><b>ATTUNE</b><small id="capture-hint">BIND THIS SOUL</small><kbd>C</kbd></button></div><button class="continue-btn hidden" id="continue-btn"><span>DESCEND DEEPER</span><b>→</b></button></div>
+        </div>
+        <div class="lower-grid"><div class="progress-card"><div class="card-heading"><div><span class="card-icon xp-icon">✦</span><span>WAYFARER'S GROWTH</span></div><span class="level-label" id="hero-level">LV 01</span></div><div class="xp-row"><span>VITALITY</span><div class="xp-track"><i id="xp-bar"></i></div><small id="xp-text">0 / 100 XP</small></div><div class="growth-bottom"><span>✧ <b id="total-kills">0</b> SOULS RELEASED</span><button class="text-button" id="stats-button">CHARACTER <span>↗</span></button></div></div><div class="omen-card"><span class="omen-mark">“</span><div><small>WHISPER FROM THE VEIL</small><p id="omen-text">The trees remember every name the dark has taken.</p></div><span class="omen-index" id="omen-index">01 / 08</span></div></div>
+      </section>
+      <section id="view-bestiary" class="view hidden-view"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR UNQUIET COMPANIONS</div><h1>The <em>Bestiary.</em></h1><p class="subhead">Every soul has a story. Some are still waiting to be found.</p></div><div class="collection-count"><strong id="collection-count">01</strong><small>SOULS BOUND</small><span>/ 300+ DISCOVERABLE</span></div></div><div class="bestiary-controls"><div class="search-box">⌕ <input id="monster-search" placeholder="Search your bestiary" /></div><div class="filter-tabs"><button class="filter-tab selected" data-filter="all">ALL</button><button class="filter-tab" data-filter="bound">BOUND</button><button class="filter-tab" data-filter="discovered">DISCOVERED</button></div></div><div class="monster-grid" id="monster-grid"></div></section>
+      <section id="view-sanctum" class="view hidden-view"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>A LIGHT AGAINST THE DARK</div><h1>The <em>Sanctum.</em></h1><p class="subhead">Invest in the things the Hollow cannot take from you.</p></div><div class="sanctum-currency"><span>✦</span><b id="sanctum-shards">0</b><small>VEIL SHARDS</small></div></div><div class="sanctum-banner"><div class="sanctum-sigil">✧</div><div><small>PERMANENT UPGRADES</small><h2>Carry your light <i>further.</i></h2><p>Each blessing persists through every rebirth and descent.</p></div><div class="sanctum-rank">SANCTUM<br><b id="sanctum-rank">01</b></div></div><div class="upgrade-grid" id="upgrade-grid"></div><div class="rebirth-panel"><div class="rebirth-art">⟲</div><div class="rebirth-copy"><small>THE LAST RESORT IS A FIRST STEP</small><h2>Return to the <em>beginning.</em></h2><p>Rebirth resets your depth and levels, but leaves your bound souls and permanent upgrades intact. Gain <b id="rebirth-reward">0 Veil Shards</b> based on your deepest descent.</p><div class="rebirth-note">✦ &nbsp;Shards empower upgrades that never fade.</div></div><button class="rebirth-btn" id="rebirth-btn"><span>BEGIN REBIRTH</span><small id="rebirth-requirement">REACH FLOOR 10</small></button></div></section>
+      <section id="view-relics" class="view hidden-view"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>THINGS THE DARK COULD NOT SWALLOW</div><h1>Lost <em>Relics.</em></h1><p class="subhead">A few fragments from a world the Hollow almost forgot.</p></div><div class="relic-count"><span>◈</span><b id="relic-count">0</b><small>RELICS FOUND</small></div></div><div class="relic-feature"><div class="relic-display"><div class="relic-ring"></div><div class="relic-gem">◆</div><span>RELIC NO. 001</span></div><div class="relic-info"><div class="rarity-tag"><i></i>MYTHIC • EQUIPPED</div><h2>The <em>Quietus</em><br/>of Crows</h2><p>A blackened charm that drinks the final breath of fallen things. The crows will not speak of where it came from.</p><div class="relic-stat"><span>SOUL HARVEST</span><b>+<i id="relic-bonus">0</i>%</b></div><div class="relic-stat"><span>FOUND AT</span><b id="relic-found">FLOOR —</b></div><button id="relic-action" class="outline-button">SCAVENGE FOR RELICS <span>→</span></button></div></div><div class="relic-shelf"><div class="shelf-heading"><span>YOUR COLLECTION</span><small>LOST THINGS. NEW PURPOSES.</small></div><div class="relic-slots" id="relic-slots"></div></div></section>
+      <footer class="site-footer"><span>HOLLOWBOUND <i>·</i> AN ENDLESS DESCENT</span><span>YOUR PROGRESS IS SAVED AUTOMATICALLY <b>✧</b></span></footer>
+    </main>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modal"><div class="modal-card"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
